@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Nexora Chat AI - Conversa con tus personajes favoritos mediante inteligencia artificial.">
+
+    <meta name="theme-color" content="#090e19">
+
+    <title>Nexora Chat AI</title>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER Y NAVEGACION
+    ========================== -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="/home" class="brand" data-link>
+                <span class="brand-icon">◈</span>
+
+                <span class="brand-name">
+                    NEXORA
+                    <span class="brand-ai">AI</span>
+                </span>
+            </a>
+
+            <nav class="navigation" aria-label="Navegación principal">
+
+                <a href="/home" data-link>
+                    Inicio
+                </a>
+
+                <a href="/characters" data-link>
+                    Personajes
+                </a>
+
+                <a href="/chat" data-link>
+                    Chat
+                </a>
+
+                <a href="/about" data-link>
+                    Nosotros
+                </a>
+
+            </nav>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Cambiar tema"
+                aria-pressed="false">
+
+                ☀
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main id="app" class="main-container">
+
+
+        <!-- VISTA HOME -->
+
+        <section id="home-view" class="view">
+
+            <div class="hero">
+
+                <span class="hero-badge">
+                    POWERED BY GOOGLE GEMINI
+                </span>
+
+                <h1>
+                    Los mundos ficticios
+                    <span>cobran vida.</span>
+                </h1>
+
+                <p>
+                    Descubrí una nueva forma de conversar
+                    con tus personajes favoritos mediante
+                    inteligencia artificial.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+                        href="/characters"
+                        class="btn btn-primary"
+                        data-link>
+
+                        Explorar personajes
+
+                    </a>
+
+                    <a
+                        href="/about"
+                        class="btn btn-secondary"
+                        data-link>
+
+                        Conocer más
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERSONAJES DESTACADOS -->
+
+            <section class="featured-section">
+
+                <h2>Personajes destacados</h2>
+
+                <p>
+                    Elegí con quién querés conversar.
+                </p>
+
+                <div
+                    id="featured-characters"
+                    class="character-grid">
+
+                    <!-- Tarjetas generadas con JavaScript -->
+
+                </div>
+
+            </section>
+
+
+            <!-- CARACTERISTICAS -->
+
+            <section class="features-section">
+
+                <h2>Una experiencia diferente</h2>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+
+                        <span class="feature-icon">✦</span>
+
+                        <h3>Inteligencia artificial</h3>
+
+                        <p>
+                            Conversaciones generadas mediante
+                            Google Gemini AI.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-card">
+
+                        <span class="feature-icon">◈</span>
+
+                        <h3>Personajes únicos</h3>
+
+                        <p>
+                            Cada personaje cuenta con su propia
+                            personalidad y estilo de conversación.
+                        </p>
+
+                    </article>
+
+                    <article class="feature-card">
+
+                        <span class="feature-icon">◉</span>
+
+                        <h3>Historial de conversación</h3>
+
+                        <p>
+                            Guardá tus conversaciones y retomá
+                            el chat cuando quieras.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- VISTA GALERIA DE PERSONAJES -->
+
+        <section
+            id="characters-view"
+            class="view"
+            hidden>
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    EXPLORAR UNIVERSOS
+                </span>
+
+                <h1>Elegí tu personaje</h1>
+
+                <p>
+                    Cada personaje tiene una personalidad
+                    diferente. Seleccioná tu favorito
+                    para comenzar una conversación.
+                </p>
+
+            </div>
+
+            <div
+                id="character-gallery"
+                class="character-grid">
+
+                <!-- Tarjetas generadas con JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- VISTA CHAT -->
+
+        <section
+            id="chat-view"
+            class="view"
+            hidden>
+
+            <div class="chat-container">
+
+                <!-- CABECERA DEL CHAT -->
+
+                <header class="chat-header">
+
+                    <div class="chat-character">
+
+                        <div
+                            id="chat-avatar"
+                            class="chat-avatar"
+                            aria-hidden="true">
+
+                            ◈
+
+                        </div>
+
+                        <div class="chat-character-info">
+
+                            <h2 id="chat-character-name">
+                                Seleccioná un personaje
+                            </h2>
+
+                            <span id="chat-status">
+                                Sin personaje seleccionado
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chat-actions">
+
+                        <a
+                            href="/characters"
+                            class="btn btn-secondary"
+                            data-link>
+
+                            Cambiar personaje
+
+                        </a>
+
+                        <button
+                            id="clear-history"
+                            class="btn btn-danger"
+                            type="button">
+
+                            Borrar historial
+
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- INDICADOR DE HISTORIAL -->
+
+                <div
+                    id="history-indicator"
+                    class="history-indicator"
+                    role="status"
+                    hidden>
+
+                    Historial guardado
+
+                </div>
+
+
+                <!-- MENSAJES -->
+
+                <div
+                    id="chat-messages"
+                    class="chat-messages"
+                    role="log"
+                    aria-label="Conversación"
+                    aria-live="polite">
+
+                    <div class="chat-welcome">
+
+                        <h3>Bienvenido a Nexora Chat AI</h3>
+
+                        <p>
+                            Seleccioná un personaje para
+                            comenzar a conversar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INDICADOR DE ESCRITURA -->
+
+                <div
+                    id="typing-indicator"
+                    class="typing-indicator"
+                    role="status"
+                    hidden>
+
+                    <div class="typing-dots" aria-hidden="true">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <span>Escribiendo...</span>
+
+                </div>
+
+
+                <!-- MENSAJES DE ERROR -->
+
+                <div
+                    id="chat-error"
+                    class="chat-error"
+                    role="alert"
+                    hidden>
+
+                </div>
+
+
+                <!-- FORMULARIO DE MENSAJES -->
+
+                <form id="chat-form" class="chat-form">
+
+                    <label
+                        for="message-input"
+                        class="sr-only">
+
+                        Escribí tu mensaje
+
+                    </label>
+
+                    <input
+                        id="message-input"
+                        name="message"
+                        type="text"
+                        placeholder="Escribí tu mensaje..."
+                        autocomplete="off"
+                        maxlength="2000"
+                        required
+                        disabled>
+
+                    <button
+                        id="send-button"
+                        class="btn btn-primary"
+                        type="submit"
+                        disabled>
+
+                        Enviar
+
+                    </button>
+
+                </form>
+
+                <p class="chat-disclaimer">
+
+                    Las respuestas son generadas por IA.
+                    Los personajes son simulaciones ficticias
+                    y pueden cometer errores.
+                    No compartas información personal.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISTA ABOUT -->
+
+        <section
+            id="about-view"
+            class="view"
+            hidden>
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    SOBRE EL PROYECTO
+                </span>
+
+                <h1>Acerca de Nexora Chat AI</h1>
+
+                <p>
+                    Tecnología, creatividad e inteligencia
+                    artificial en una misma experiencia.
+                </p>
+
+            </div>
+
+            <article class="about-card">
+
+                <h2>¿Qué es Nexora?</h2>
+
+                <p>
+                    Nexora Chat AI es una Single Page Application
+                    desarrollada como Proyecto Integrador 3
+                    de la carrera Full Stack Developer de Henry.
+                </p>
+
+                <p>
+                    Su objetivo es permitir conversaciones
+                    con personajes ficticios mediante la
+                    inteligencia artificial de Google Gemini.
+                </p>
+
+            </article>
+
+            <article class="about-card">
+
+                <h2>Tecnologías utilizadas</h2>
+
+                <ul class="technology-list">
+
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript Vanilla</li>
+                    <li>History API</li>
+                    <li>Fetch API</li>
+                    <li>Google Gemini AI</li>
+                    <li>Vercel Functions</li>
+                    <li>LocalStorage</li>
+                    <li>Vitest</li>
+                    <li>Git y GitHub</li>
+
+                </ul>
+
+            </article>
+
+            <article class="about-card">
+
+                <h2>Universos disponibles</h2>
+
+                <p>
+                    Explorá conversaciones con J.A.R.V.I.S.
+                    del universo Marvel, Batman de DC Comics
+                    y Yoda del universo Star Wars.
+                </p>
+
+                <p>
+                    Este proyecto es educativo y no está
+                    afiliado oficialmente con las franquicias
+                    representadas.
+                </p>
+
+            </article>
+
+            <article class="about-card">
+
+                <h2>Desarrollador</h2>
+
+                <p>Gabriel Diaz</p>
+
+                <p>Full Stack Developer - En formación</p>
+
+                <a
+                    href="https://github.com/gabiridiaz-stack/Nexora-chat-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary">
+
+                    Ver repositorio en GitHub
+
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <p>
+                © 2026 Nexora Chat AI.
+            </p>
+
+            <p>
+                Proyecto Integrador 3 - Henry
+            </p>
+
+            <p>
+                Powered by Google Gemini AI
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+
+    <script type="module" src="/app.js"></script>
+
+</body>
+</html>
