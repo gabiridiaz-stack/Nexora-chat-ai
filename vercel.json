@@ -1,0 +1,26 @@
+{
+  "framework": null,
+  "outputDirectory": "src",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/chat",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/characters",
+      "destination": "/index.html"
+    }
+  ]
+}
