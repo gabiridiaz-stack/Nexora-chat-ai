@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
-    "dev": "vercel dev",
+    "dev": "vite src",
     "test:watch": "vitest",
-    "deploy": "vercel --prod"
+    "deploy": "vercel --prod",
+    "dev:vercel": "vercel dev"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +16,7 @@
   "type": "module",
   "devDependencies": {
     "vercel": "^68.9.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
